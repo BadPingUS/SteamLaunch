@@ -23,7 +23,7 @@
         {
             get
             {
-                return new string[] { };
+                return new string[] { "-steam_login_pub" };
             }
         }
 
@@ -33,8 +33,10 @@
         /// <param name="InArgs">The arguments.</param>
         private static async Task Main(string[] InArgs)
         {
-            var GameName = "New World";
-            var GameAppId = "1063730";
+            // var GameName = "New World";
+            // var GameAppId = "1063730";
+            var GameName = "Lost Ark Beta Playtest";
+            var GameAppId = "1793660";
 
             if (SteamUtils.IsGameInstalled(GameName))
             {
@@ -85,7 +87,7 @@
 
                 // ..
 
-                var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Bin64\NewWorld.exe");
+                var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Binaries\Win64\LOSTARK.exe");
                 var ExecutableFile = new FileInfo(ExecutablePath);
 
                 // ..
