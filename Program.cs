@@ -35,8 +35,10 @@
         {
             // var GameName = "New World";
             // var GameAppId = "1063730";
-            var GameName = "Lost Ark Beta Playtest";
-            var GameAppId = "1793660";
+            //var GameName = "Lost Ark Beta Playtest";
+            //var GameAppId = "1793660";
+             var GameName = "New World Public Test Realm";
+             var GameAppId = "1205550";
 
             if (SteamUtils.IsGameInstalled(GameName))
             {
@@ -87,7 +89,8 @@
 
                 // ..
 
-                var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Binaries\Win64\LOSTARK.exe");
+                //var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Binaries\Win64\LOSTARK.exe");
+                var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Bin64\NewWorld.exe");
                 var ExecutableFile = new FileInfo(ExecutablePath);
 
                 // ..
