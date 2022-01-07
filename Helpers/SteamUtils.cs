@@ -1,4 +1,4 @@
-﻿namespace ACore.Helpers.Utils
+﻿namespace SteamLaunch.Helpers
 {
     using System;
     using System.Collections.Generic;
@@ -7,7 +7,6 @@
 
     using Gameloop.Vdf;
     using Gameloop.Vdf.JsonConverter;
-    using Gameloop.Vdf.Linq;
 
     using Newtonsoft.Json.Linq;
 
@@ -98,35 +97,22 @@
         /// </summary>
         public static IEnumerable<string> GetGamesFolderPaths()
         {
-            string SteamPath = GetSteamAppsPath();
             string LibraryPath = GetLibraryPath();
             string LibraryFile = File.ReadAllText(LibraryPath);
 
             if (string.IsNullOrEmpty(LibraryFile) == false)
             {
-                VProperty Library = VdfConvert.Deserialize(LibraryFile);
-                JProperty Json = Library.ToJson();
+                var Library = VdfConvert.Deserialize(LibraryFile);
+                var Json = Library.ToJson().Value.ToObject<JObject>();
 
-                if (Json.Value["1"] != null)
+                foreach (var Item in Json.Properties())
                 {
-                    string GamesPath = Json.Value["1"].ToObject<string>();
-
-                    if (string.IsNullOrEmpty(GamesPath) == false)
-                    {
-                        if (string.IsNullOrEmpty(GamesPath) == false)
-                        {
-                            string CommonPath = Path.Combine(GamesPath, "steamapps\\common\\");
-
-                            if (string.IsNullOrEmpty(CommonPath) == false)
-                            {
-                                yield return CommonPath;
-                            }
-                        }
-                    }
+                    if (!Item.Name.All(char.IsDigit))
+                        continue;
+                    
+                    yield return Path.Combine(Item.Value.ToObject<JObject>()["path"].ToString(), "steamapps\\common\\");
                 }
             }
-
-            yield return Path.Combine(SteamPath, "common");
         }
 
         /// <summary>

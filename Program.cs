@@ -7,12 +7,12 @@
     using System.Linq;
     using System.Threading.Tasks;
 
-    using ACore.Helpers.Utils;
-
     using Gameloop.Vdf;
     using Gameloop.Vdf.JsonConverter;
 
     using Newtonsoft.Json.Linq;
+
+    using SteamLaunch.Helpers;
 
     internal static class Program
     {
@@ -23,7 +23,8 @@
         {
             get
             {
-                return new string[] { "-steam_login_pub" };
+                // return new string[] { "-steam_login_pub" };
+                return new string[] { "RogueCompany", "-oss=steam", "-hirezenv=RETAIL", "-homedir=RogueCompany" };
             }
         }
 
@@ -35,10 +36,12 @@
         {
             // var GameName = "New World";
             // var GameAppId = "1063730";
-            //var GameName = "Lost Ark Beta Playtest";
-            //var GameAppId = "1793660";
-             var GameName = "New World Public Test Realm";
-             var GameAppId = "1205550";
+            // var GameName = "New World Public Test Realm";
+            // var GameAppId = "1205550";
+            // var GameName = "Lost Ark Beta Playtest";
+            // var GameAppId = "1793660";
+            var GameName = "Rogue Company";
+            var GameAppId = "872200";
 
             if (SteamUtils.IsGameInstalled(GameName))
             {
@@ -89,8 +92,9 @@
 
                 // ..
 
-                //var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Binaries\Win64\LOSTARK.exe");
-                var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Bin64\NewWorld.exe");
+                // var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Binaries\Win64\LOSTARK.exe");
+                // var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Bin64\NewWorld.exe");
+                var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"RogueCompany\Binaries\Win64\RogueCompany.exe");
                 var ExecutableFile = new FileInfo(ExecutablePath);
 
                 // ..
