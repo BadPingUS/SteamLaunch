@@ -24,7 +24,8 @@
             get
             {
                 // return new string[] { "-steam_login_pub" };
-                return new string[] { "RogueCompany", "-oss=steam", "-hirezenv=RETAIL", "-homedir=RogueCompany" };
+                //return new string[] { "RogueCompany", "-oss=steam", "-hirezenv=RETAIL", "-homedir=RogueCompany" };
+                return new string[] { "-HitchFpsPercentage=20", "-CrashSendLog", "-XeVersion=0.1.0.0", "-LobbyUrl=https://prod-live-front.playbattlegrounds.com/index.html", "-XeAlways", "-EnableScreenshotWhenCrash", "-UserBE", "-Xe", "-WatchDogPort=62044" };
             }
         }
 
@@ -40,8 +41,10 @@
             // var GameAppId = "1205550";
             // var GameName = "Lost Ark Beta Playtest";
             // var GameAppId = "1793660";
-            var GameName = "Rogue Company";
-            var GameAppId = "872200";
+            //var GameName = "Rogue Company";
+            //var GameAppId = "872200";
+            var GameName = "PUBG";
+            var GameAppId = "578080";
 
             if (SteamUtils.IsGameInstalled(GameName))
             {
@@ -94,7 +97,8 @@
 
                 // var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Binaries\Win64\LOSTARK.exe");
                 // var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"Bin64\NewWorld.exe");
-                var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"RogueCompany\Binaries\Win64\RogueCompany.exe");
+                // var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"RogueCompany\Binaries\Win64\RogueCompany.exe");
+                var ExecutablePath = Path.Combine(SteamUtils.GetGamePath(GameName), @"TslGame\Binaries\Win64\TslGame.exe");
                 var ExecutableFile = new FileInfo(ExecutablePath);
 
                 // ..
