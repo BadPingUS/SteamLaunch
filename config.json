@@ -1,0 +1,18 @@
+﻿{
+  "steam": {
+    "appid": "578080",
+    "appname": "PUBG"
+  },
+  "path": "TslGame\\Binaries\\Win64\\TslGame.exe",
+  "parameters": [
+    "-HitchFpsPercentage=20",
+    "-CrashSendLog",
+    "-XeVersion=0.1.0.0",
+    "-LobbyUrl=https://prod-live-front.playbattlegrounds.com/index.html",
+    "-XeAlways",
+    "-EnableScreenshotWhenCrash",
+    "-UserBE",
+    "-Xe",
+    "-WatchDogPort=62044"
+  ]
+}
