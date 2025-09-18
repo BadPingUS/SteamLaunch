@@ -93,7 +93,7 @@
         }
 
         /// <summary>
-        /// Launchs the game.
+        /// Launches the game.
         /// </summary>
         /// <param name="InConfig">The configuration.</param>
         /// <exception cref="System.IO.FileNotFoundException">loginusers.vdf don't exist.</exception>
