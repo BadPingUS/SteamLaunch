@@ -1,62 +1,33 @@
-# Publishing to BadPingUS
+# Releases
 
-## Repository information
+## Build the portable bundle
 
-| Setting | Value |
-| --- | --- |
-| Owner | `BadPingUS` |
-| Name | `SteamLaunch` |
-| Description | `Configurable Windows launcher for Steam games with automatic library discovery, custom launch arguments, and Steam environment setup.` |
-| Default branch | `main` |
-| License | MIT |
-| Topics | `steam`, `windows`, `launcher`, `dotnet`, `csharp`, `gaming` |
-
-Select visibility when creating the GitHub repository. Public visibility makes
-the source and imported author/commit metadata visible to everyone.
-
-## First push
-
-The extracted local repository already has its source history, standalone
-setup commit, `main` branch, and `origin` configured as:
-
-```text
-https://github.com/BadPingUS/SteamLaunch.git
-```
-
-From the local repository, use an authenticated GitHub CLI account with
-permission to create repositories in BadPingUS:
+Use Windows and the .NET 10 SDK. Run from the repository root:
 
 ```powershell
-gh repo create BadPingUS/SteamLaunch --public --description "Configurable Windows launcher for Steam games with automatic library discovery, custom launch arguments, and Steam environment setup."
-git push -u origin main
-gh repo edit BadPingUS/SteamLaunch --add-topic steam --add-topic windows --add-topic launcher --add-topic dotnet --add-topic csharp --add-topic gaming
+dotnet restore SteamLaunch.slnx --locked-mode
+dotnet build SteamLaunch.slnx -c Debug --no-restore -warnaserror
+dotnet build SteamLaunch.slnx -c Release --no-restore -warnaserror
+.\scripts\Publish.ps1
 ```
 
-Use `--private` instead of `--public` if desired. If creating it through the
-GitHub website, create an **empty** repository, then run the push command.
-Do not initialize another README, license, or `.gitignore` on GitHub.
+The complete bundle is written to `artifacts/win-x64`. It includes the
+executable, configuration, dependencies, .NET runtime, and license notices.
 
-This extraction does not create a remote repository or push any commits.
+The [Build workflow](https://github.com/BadPingUS/SteamLaunch/actions/workflows/build.yml)
+also uploads this bundle as `SteamLaunch-win-x64`. It does not automatically
+create a GitHub Release.
 
-## Repository settings
+## Prepare a release
 
-- Enable Actions and check the Build workflow after the first push.
-- Protect `main` with pull-request review and the workflow's `build (Debug)`,
-  `build (Release)`, and `publish` checks when appropriate for the repository.
-- Enable private vulnerability reporting if maintainers can receive reports.
-- Keep the MIT license and third-party notices in redistributed builds.
+1. Set the intended version in `SteamLaunch.csproj` and update `CHANGELOG.md`.
+2. Build both configurations and publish the portable bundle.
+3. Manually verify a game launch on Windows with a game and account you own.
+   Record the tested Windows, Steam, and game versions.
+4. Review the bundled `config.json` and license notices. Keep all runtime files
+   and notices in the distribution.
+5. Archive the full `artifacts/win-x64` directory, tag the reviewed commit, and
+   create a GitHub Release with the archive and release notes.
 
-## Release preparation
-
-1. Update the project version and `CHANGELOG.md` for the intended release.
-2. Build both configurations and publish the portable Windows x64 bundle using
-   the commands in [CONTRIBUTING.md](../CONTRIBUTING.md).
-3. Manually verify a game launch on a supported Windows machine with an account
-   and game you own. Record the tested versions and configuration.
-4. Check the license notices included by `scripts/Publish.ps1`, review
-   `config.json`, and archive the full published directory.
-5. Tag the reviewed commit and create a GitHub Release with that archive and
-   release notes. The existing workflow only uploads Actions artifacts.
-
-The inherited project version is not evidence of a published release. No
-release tag or compatibility claim is created by this repository setup.
+Release notes should describe changes, tested configurations, and known
+limitations. See [CONTRIBUTING.md](../CONTRIBUTING.md) for validation guidance.

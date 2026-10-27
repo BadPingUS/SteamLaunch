@@ -137,9 +137,9 @@ or test a real game launch.
 | :--- | :--- |
 | [Configuration](docs/configuration.md) | JSON fields, Steam discovery, environment variables, and troubleshooting. |
 | [Contributing](CONTRIBUTING.md) | Build checks, code style, and pull requests. |
-| [Architecture](docs/architecture.md) | Launch flow, repository layout, and extraction history. |
-| [Publishing](docs/publishing.md) | BadPingUS repository setup and release preparation. |
-| [Changelog](CHANGELOG.md) | Changes since the extraction. |
+| [Architecture](docs/architecture.md) | Launch flow and repository layout. |
+| [Releases](docs/publishing.md) | Versioning, portable bundles, and release preparation. |
+| [Changelog](CHANGELOG.md) | Project changes and releases. |
 | [Security](SECURITY.md) | Handling Steam account data and reporting sensitive issues. |
 
 ## License and credits
@@ -147,7 +147,7 @@ or test a real game launch.
 Released under the [MIT license](LICENSE). Use, modify, and redistribute it while
 keeping the copyright and license notice with copies or substantial portions.
 
-Originally developed in [BadPing](https://github.com/BadPingUS/BadPing).
+Maintained by [BadPingUS](https://github.com/BadPingUS).
 Credits to the SteamLaunch contributors; dependency credits are in
 [third-party notices](THIRD_PARTY_NOTICES.md).
 

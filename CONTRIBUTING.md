@@ -1,7 +1,7 @@
 # Contributing
 
-Use Windows and the .NET 10 SDK. Restore uses nuget.org only; no private feed,
-BadPing checkout, or GitHub token is needed.
+Use Windows and the .NET 10 SDK. Dependencies restore from nuget.org using
+the repository's `NuGet.Config`.
 
 ```powershell
 dotnet restore SteamLaunch.slnx --locked-mode

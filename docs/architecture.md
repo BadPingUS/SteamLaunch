@@ -1,7 +1,7 @@
 # Architecture
 
-SteamLaunch is a single .NET console executable. It does not reference the
-BadPing solution, libraries, assets, or private package feeds.
+SteamLaunch is a .NET 10 Windows console application. Its configuration,
+Steam discovery, and process launch code are contained in a single project.
 
 ## Launch flow
 
@@ -21,21 +21,9 @@ provide the object traversal and configuration deserialization.
 | `Program.cs` | Entry point and process launch. |
 | `Helpers/SteamUtils.cs` | Steam/library discovery and path comparison. |
 | `Models/` | Configuration models. |
-| `config.json` | Original PUBG configuration. |
+| `config.json` | PUBG example configuration. |
 | `examples/config.minimal.json` | Minimal configuration with no game arguments. |
-| `SteamLaunch.csproj`, `SteamLaunch.slnx` | Standalone project and solution. |
-| `NuGet.Config`, `packages.lock.json`, `global.json` | Public restore and SDK selection. |
+| `SteamLaunch.csproj`, `SteamLaunch.slnx` | Application project and solution. |
+| `NuGet.Config`, `packages.lock.json`, `global.json` | Package restore, dependency locking, and SDK selection. |
 | `.github/workflows/build.yml` | Windows compilation and portable publishing. |
 | `scripts/Publish.ps1` | Publishes the bundle and includes dependency/runtime notices. |
-
-## Extraction provenance
-
-The repository preserves the 12 commits that changed the six tracked source,
-project, and configuration files under `BadPing/tools/SteamLaunch`. Their paths
-were moved to this repository's root. Commit hashes changed during filtering;
-original authors, dates, messages, and file revisions were retained.
-
-BadPing's unrelated source, private NuGet configuration, build output, and
-Visual Studio `.user` files are excluded from the entire imported history.
-Historical project revisions retain their original dependency references;
-the standalone setup removes the unused ACore dependency at the new tip.
