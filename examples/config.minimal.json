@@ -1,0 +1,8 @@
+{
+  "steam": {
+    "appid": "578080",
+    "appname": "PUBG"
+  },
+  "path": "TslGame\\Binaries\\Win64\\TslGame.exe",
+  "parameters": []
+}
