@@ -6,7 +6,7 @@
 | --- | --- |
 | Owner | `BadPingUS` |
 | Name | `SteamLaunch` |
-| Description | `A configurable Windows launcher for installed Steam games.` |
+| Description | `Configurable Windows launcher for Steam games with automatic library discovery, custom launch arguments, and Steam environment setup.` |
 | Default branch | `main` |
 | License | MIT |
 | Topics | `steam`, `windows`, `launcher`, `dotnet`, `csharp`, `gaming` |
@@ -27,7 +27,7 @@ From the local repository, use an authenticated GitHub CLI account with
 permission to create repositories in BadPingUS:
 
 ```powershell
-gh repo create BadPingUS/SteamLaunch --public --description "A configurable Windows launcher for installed Steam games."
+gh repo create BadPingUS/SteamLaunch --public --description "Configurable Windows launcher for Steam games with automatic library discovery, custom launch arguments, and Steam environment setup."
 git push -u origin main
 gh repo edit BadPingUS/SteamLaunch --add-topic steam --add-topic windows --add-topic launcher --add-topic dotnet --add-topic csharp --add-topic gaming
 ```
